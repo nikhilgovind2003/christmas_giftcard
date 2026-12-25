@@ -1,0 +1,194 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Trebuchet MS", sans-serif;
+  color: #fff;
+  text-align: center;
+  background: radial-gradient(circle at top, #1b3a6b, #0a1128 70%);
+}
+
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 90px 20px 40px;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  color: #ffd54a;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.hint { animation: pulse 1.5s ease-in-out infinite; }
+
+/* Name form */
+.name-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(320px, 100%);
+}
+.name-form label { font-size: 1.2rem; }
+.name-form input {
+  width: 100%;
+  padding: 12px 18px;
+  border: 2px solid #ffd54a;
+  border-radius: 30px;
+  font: inherit;
+  text-align: center;
+}
+
+/* String lights */
+.lights {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  border-top: 3px solid #264d2a;
+}
+.lights span {
+  width: 14px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--c);
+  background: var(--c);
+  animation: twinkle 1.2s ease-in-out infinite alternate;
+}
+
+/* Santa flying across the sky */
+.sleigh {
+  position: fixed;
+  top: 35px;
+  left: 0;
+  font-size: 2rem;
+  white-space: nowrap;
+  animation: fly 14s linear infinite;
+}
+
+/* Gift box */
+.gift {
+  position: relative;
+  width: 180px;
+  height: 190px;
+  margin-top: 30px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  animation: shake 2.5s ease-in-out infinite;
+}
+.box, .lid {
+  position: absolute;
+  left: 0;
+  display: block;
+  background:
+    linear-gradient(90deg, transparent 42%, #ffd54a 42% 58%, transparent 58%),
+    #d62839;
+  border-radius: 8px;
+}
+.box { bottom: 0; width: 100%; height: 140px; }
+.lid {
+  top: 20px;
+  left: -10px;
+  width: 200px;
+  height: 40px;
+  z-index: 1;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, .3);
+  transition: transform .7s ease, opacity .7s ease;
+}
+.bow {
+  position: absolute;
+  top: -52px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3.5rem;
+}
+.gift.open { animation: vanish .5s ease .6s forwards; }
+.gift.open .lid { transform: translate(90px, -150px) rotate(45deg); opacity: 0; }
+
+/* Wish card */
+.card {
+  width: min(440px, 100%);
+  padding: 30px 24px;
+  background: rgba(255, 255, 255, .12);
+  border: 2px solid #ffd54a;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+  animation: popIn .8s cubic-bezier(.2, 1.5, .4, 1);
+}
+.card h2 { color: #ffd54a; margin: 10px 0; overflow-wrap: anywhere; }
+.card p { line-height: 1.6; margin-bottom: 14px; }
+.tree {
+  display: inline-block;
+  font-size: 4rem;
+  transform-origin: bottom center;
+  animation: sway 2s ease-in-out infinite;
+}
+
+.btn {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 30px;
+  background: #1f8a4c;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform .2s;
+}
+.btn:hover { transform: scale(1.07); }
+
+/* The name, dropping in letter by letter */
+.name {
+  font-size: clamp(2.6rem, 13vw, 6rem);
+  font-weight: bold;
+  color: #ff8fc7;
+  text-shadow: 0 0 20px #ff3d9a;
+}
+.name span {
+  display: inline-block;
+  white-space: pre;
+  animation: drop .7s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+
+/* Confetti pieces (created in script.js) */
+.confetti {
+  position: fixed;
+  z-index: 6;
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: burst 1.6s ease-out forwards;
+}
+
+@keyframes drop { from { transform: translateY(-60vh) rotate(-180deg); opacity: 0; } }
+@keyframes glow { to { text-shadow: 0 0 20px #ffb300, 0 0 40px #ff6f00; } }
+@keyframes pulse { 50% { opacity: .4; } }
+@keyframes twinkle { from { opacity: .3; } to { opacity: 1; box-shadow: 0 0 18px 6px currentColor; } }
+@keyframes fly {
+  from { transform: translate(100vw, 20px); }
+  50% { transform: translate(50vw, -10px); }
+  to { transform: translate(-100%, 20px); }
+}
+@keyframes shake {
+  0%, 60%, 100% { transform: rotate(0); }
+  65%, 75% { transform: rotate(-6deg); }
+  70%, 80% { transform: rotate(6deg); }
+}
+@keyframes vanish { to { transform: scale(0); opacity: 0; } }
+@keyframes popIn { from { transform: scale(0) rotate(-10deg); opacity: 0; } }
+@keyframes sway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes burst {
+  to { transform: translate(var(--x), var(--y)) rotate(540deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleigh, #snow { display: none; }
+  .gift, h1, .hint, .tree, .name span, .lights span { animation: none; }
+}
